@@ -246,7 +246,7 @@ client.login(process.env.OPERAS);
 //15分でログアウト
 function cLdestroy() {
   let nowTime = new Date().getTime();
-  if (nowTime >= startTime + 15 * 60 * 1000) {
+  if (nowTime >= startTime + 5 * 60 * 1000) {
     console.log(
       "▼▼cLdestroy▼▼\n最後のリクエストから" +
         String((nowTime - startTime) / 60000) +
