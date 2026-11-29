@@ -39,6 +39,7 @@ let startTime = null,
 http
   .createServer(async function (req, res) {
     startTime = new Date().getTime();
+	console.log("cLdTimeoutID", cLdTimeoutID);
     if (cLdTimeoutID != null) {
       clearTimeout(cLdTimeoutID);
     }
