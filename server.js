@@ -262,6 +262,7 @@ function cLdestroy() {
     );
     client.destroy();
 	cLdestroyed = true;
+	process.exit(0);
   } else {
     console.log(
       "▼▼cLdestroy▼▼\n最後のリクエストから" +
