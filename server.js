@@ -49,7 +49,7 @@ http
 	  cLdestroyed = false;
 	  console.log("▼▼cLdestroy▼▼\n再ログインしました");
 	}
-    cLdTimeoutID = setTimeout(cLdestroy, 5 * 60 * 1000);
+    cLdTimeoutID = setTimeout(cLdestroy, 15 * 60 * 1000);
     if (req.method == "POST") {
       var data = "";
       req.on("data", function (chunk) {
@@ -251,18 +251,17 @@ if (process.env.OPERAS == undefined) {
 client.login(process.env.OPERAS);
 
 //15分でログアウト
-function cLdestroy() {
+async function cLdestroy() {
   let nowTime = new Date().getTime();
-  if (nowTime >= startTime + 5 * 60 * 1000) {
+  if (nowTime >= startTime + 15 * 60 * 1000) {
     console.log(
       "▼▼cLdestroy▼▼\n最後のリクエストから" +
         String((nowTime - startTime) / 60000) +
         "分経過" +
         "\nDiscord APIとの接続を終えます",
     );
-    client.destroy();
+    await client.destroy();
 	cLdestroyed = true;
-	process.exit(0);
   } else {
     console.log(
       "▼▼cLdestroy▼▼\n最後のリクエストから" +
