@@ -34,7 +34,8 @@ const client = new Client({
 client.commands = new Collection();
 
 let startTime = null,
-  cLdTimeoutID = null;
+  cLdTimeoutID = null, 
+  cLdestroyed = false;
 
 http
   .createServer(async function (req, res) {
@@ -43,6 +44,10 @@ http
     if (cLdTimeoutID != null) {
       clearTimeout(cLdTimeoutID);
     }
+	else if (cLdestroyed == true) {
+	  client.login(process.env.OPERAS);
+	  cLdestroyed = false;
+	}
     cLdTimeoutID = setTimeout(cLdestroy, 5 * 60 * 1000);
     if (req.method == "POST") {
       var data = "";
@@ -255,6 +260,7 @@ function cLdestroy() {
         "\nDiscord APIとの接続を終えます",
     );
     client.destroy();
+	cLdestroyed = true;
   } else {
     console.log(
       "▼▼cLdestroy▼▼\n最後のリクエストから" +
