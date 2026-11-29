@@ -40,13 +40,14 @@ let startTime = null,
 http
   .createServer(async function (req, res) {
     startTime = new Date().getTime();
-	console.log("cLdTimeoutID", cLdTimeoutID);
     if (cLdTimeoutID != null) {
       clearTimeout(cLdTimeoutID);
+	  console.log("▼▼cLdestroy▼▼\nタイムアウトを延長しました");
     }
-	else if (cLdestroyed == true) {
+	if (cLdestroyed == true) {
 	  client.login(process.env.OPERAS);
 	  cLdestroyed = false;
+	  console.log("▼▼cLdestroy▼▼\n再ログインしました");
 	}
     cLdTimeoutID = setTimeout(cLdestroy, 5 * 60 * 1000);
     if (req.method == "POST") {
